@@ -1,0 +1,15 @@
+# Expanded name to use for application
+full_name:Supermarket Receipt
+
+# The System Under Test: the test rig, which drives the production code.
+# Build it first with: ./gradlew testRigJar  (TextTest runs .jar files with "java -jar")
+executable:${TEXTTEST_ROOT}/../build/libs/supermarket-test-rig.jar
+
+# Naming scheme to use for files for stdin,stdout and stderr
+filename_convention_scheme:standard
+
+# The test rig reads these from its working directory. TextTest copies the
+# nearest one it finds: in the test's own folder first, then up to this folder.
+copy_test_path:catalog.csv
+copy_test_path:offers.csv
+copy_test_path:cart.csv

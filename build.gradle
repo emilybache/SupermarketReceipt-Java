@@ -10,7 +10,6 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:6.1.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testImplementation 'com.approvaltests:approvaltests:32.2.0'
 }
 
 group = 'dojo'
@@ -23,4 +22,31 @@ tasks.withType(JavaCompile).configureEach {
 test {
     useJUnitPlatform()
     maxHeapSize = '1G'
+}
+
+// The program TextTest runs: the production code plus the test rig, in one runnable jar.
+// texttests/config.sr points at it.
+def testRigJar = tasks.register('testRigJar', Jar) {
+    archiveFileName = 'supermarket-test-rig.jar'
+    from sourceSets.main.output
+    from sourceSets.test.output
+    manifest {
+        attributes 'Main-Class': 'dojo.supermarket.TestRig'
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn testRigJar
+}
+
+// Build the test rig and run the TextTest suite in the console, without stopping at prompts.
+// Approve new results with the TextTest GUI: texttest -d texttests -a sr
+tasks.register('texttest', Exec) {
+    dependsOn testRigJar
+    group = 'verification'
+    description = 'Runs the TextTest approval tests in texttests/'
+    def javaBin = new File(System.getProperty('java.home'), 'bin').absolutePath
+    // Use the same Java that runs Gradle, whatever 'java' is first on PATH
+    environment 'PATH', javaBin + File.pathSeparator + System.getenv('PATH')
+    commandLine 'texttestc', '-d', file('texttests').absolutePath, '-a', 'sr', '-con'
 }
