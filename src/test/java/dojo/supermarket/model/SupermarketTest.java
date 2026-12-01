@@ -33,23 +33,20 @@ public class SupermarketTest {
 
     @Test
     public void an_empty_shopping_cart_should_cost_nothing() {
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
     public void one_normal_item() {
         theCart.addItem(toothbrush);
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
     public void two_normal_items() {
         theCart.addItem(toothbrush);
         theCart.addItem(rice);
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
@@ -58,89 +55,84 @@ public class SupermarketTest {
         theCart.addItem(toothbrush);
         theCart.addItem(toothbrush);
         teller.addSpecialOffer(SpecialOfferType.ThreeForTwo, toothbrush, catalog.getUnitPrice(toothbrush));
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
     public void buy_two_get_one_free_but_insufficient_in_cart() {
         theCart.addItem(toothbrush);
         teller.addSpecialOffer(SpecialOfferType.ThreeForTwo, toothbrush, catalog.getUnitPrice(toothbrush));
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
+
     @Test
-    public void buy_five_get_one_free() {
+    public void buy_two_get_one_free_with_five_items() {
         theCart.addItem(toothbrush);
         theCart.addItem(toothbrush);
         theCart.addItem(toothbrush);
         theCart.addItem(toothbrush);
         theCart.addItem(toothbrush);
         teller.addSpecialOffer(SpecialOfferType.ThreeForTwo, toothbrush, catalog.getUnitPrice(toothbrush));
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
     public void loose_weight_product() {
         theCart.addItemQuantity(apples, .5);
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
     public void percent_discount() {
         theCart.addItem(rice);
         teller.addSpecialOffer(SpecialOfferType.TenPercentDiscount, rice, 10.0);
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
-    public void xForY_discount() {
+    public void two_for_y_discount() {
         theCart.addItem(cherryTomatoes);
         theCart.addItem(cherryTomatoes);
         teller.addSpecialOffer(SpecialOfferType.TwoForAmount, cherryTomatoes,.99);
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
-    public void xForY_discount_with_insufficient_in_cart() {
+    public void two_for_y_discount_with_insufficient_in_cart() {
         theCart.addItem(cherryTomatoes);
         teller.addSpecialOffer(SpecialOfferType.TwoForAmount, cherryTomatoes,.99);
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
-    public void FiveForY_discount() {
+    public void five_for_y_discount() {
         theCart.addItemQuantity(apples, 5);
         teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples,6.99);
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
-    public void FiveForY_discount_withSix() {
+    public void five_for_y_discount_with_six() {
         theCart.addItemQuantity(apples, 6);
         teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples,5.99);
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
-    public void FiveForY_discount_withSixteen() {
+    public void five_for_y_discount_with_sixteen() {
         theCart.addItemQuantity(apples, 16);
         teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples,7.99);
-        Receipt receipt = teller.checksOutArticlesFrom(theCart);
-        Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
+        verifyReceipt();
     }
 
     @Test
-    public void FiveForY_discount_withFour() {
+    public void five_for_y_discount_with_four() {
         theCart.addItemQuantity(apples, 4);
         teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples,8.99);
+        verifyReceipt();
+    }
+
+    private void verifyReceipt() {
         Receipt receipt = teller.checksOutArticlesFrom(theCart);
         Approvals.verify(new ReceiptPrinter(40).printReceipt(receipt));
     }
