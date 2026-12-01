@@ -77,6 +77,12 @@ public class SupermarketTest {
     }
 
     @Test
+    public void many_of_one_item_added_at_once() {
+        theCart.addItemQuantity(toothbrush, 16);
+        verifyReceipt();
+    }
+
+    @Test
     public void loose_weight_product() {
         theCart.addItemQuantity(apples, .5);
         verifyReceipt();
