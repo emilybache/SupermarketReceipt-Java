@@ -22,6 +22,8 @@ tasks.withType(JavaCompile).configureEach {
 test {
     useJUnitPlatform()
     maxHeapSize = '1G'
+    // The tests are in texttests/ now: run them with ./gradlew texttest
+    failOnNoDiscoveredTests = false
 }
 
 // The program TextTest runs: the production code plus the test rig, in one runnable jar.
@@ -48,5 +50,5 @@ tasks.register('texttest', Exec) {
     def javaBin = new File(System.getProperty('java.home'), 'bin').absolutePath
     // Use the same Java that runs Gradle, whatever 'java' is first on PATH
     environment 'PATH', javaBin + File.pathSeparator + System.getenv('PATH')
-    commandLine 'texttestc', '-d', file('texttests').absolutePath, '-a', 'sr', '-con'
+    commandLine 'texttestc', '-d', file('texttests').absolutePath, '-a', 'sr', '-con', '-keeptmp'
 }
